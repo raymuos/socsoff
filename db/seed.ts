@@ -29,11 +29,7 @@ const seed = [
   {
     slug: "computer-organization-and-architecture",
     name: "Computer Organization and Architecture",
-    aliases: [
-        "COA",
-        "Computer Organization",
-        "Computer Architecture"
-    ],
+    aliases: ["COA", "Computer Organization", "Computer Architecture"],
   },
   {
     slug: "object-oriented-programming",
@@ -49,31 +45,36 @@ const seed = [
     ],
   },
   {
-    slug : "algorithm-analysis-and-design",
+    slug: "algorithm-analysis-and-design",
     name: "Algorithm Analysis and Design",
-    aliases: [
-        "Design and Analysis of Algorithm",
-    ]
+    aliases: ["Design and Analysis of Algorithm"],
   },
   {
-    slug : "discrete-mathematics",
+    slug: "discrete-mathematics",
     name: "Discrete Mathematics",
     aliases: [
-        "Discrete Mathematical Structure",
-        "Discrete Mathematics Structure",
-    ]
-  }
+      "Discrete Mathematical Structure",
+      "Discrete Mathematics Structure",
+    ],
+  },
 ];
 
-for (const c of seed) {
-  const [row] = await db
-    .insert(courses)
-    .values({ slug: c.slug, name: c.name })
-    .returning();
-  for (const a of [c.name, ...c.aliases]) {
-    await db
-      .insert(courseAliases)
-      .values({ alias: normalize(a), courseId: row.id });
+async function main() {
+  for (const c of seed) {
+    const [row] = await db
+      .insert(courses)
+      .values({ slug: c.slug, name: c.name })
+      .returning();
+    for (const a of [c.name, ...c.aliases]) {
+      await db
+        .insert(courseAliases)
+        .values({ alias: normalize(a), courseId: row.id });
+    }
   }
+  console.log("seeded");
 }
-console.log("seeded");
+
+main().catch((e) => {
+    console.error(e);
+    process.exit(1);
+})
