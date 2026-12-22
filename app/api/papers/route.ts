@@ -1,4 +1,4 @@
-import { papers } from "@/app/lib/data";
+import { papers } from "@/lib/data";
 
 export async function GET() {
     return Response.json(papers);
