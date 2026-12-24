@@ -19,12 +19,12 @@ export const subjects = pgTable("subjects", {
   courseId: integer("course_id").references(() => courses.id), //COURSE
 }, (t) => [unique().on(t.code)]);
 
-export const subjectOfferings = pgTable("subject_offerings", {
-  id: serial("id").primaryKey(),
-  subjectId: integer("subject_id").notNull().references(() => subjects.id), //SUBJECTS
-  branch: text("branch").notNull(),
-  semester: integer("semester").notNull(),
-}, (t) => [unique().on(t.subjectId, t.branch)]);
+// export const subjectOfferings = pgTable("subject_offerings", {
+//   id: serial("id").primaryKey(),
+//   subjectId: integer("subject_id").notNull().references(() => subjects.id), //SUBJECTS
+//   branch: text("branch").notNull(),
+//   semester: integer("semester").notNull(),
+// }, (t) => [unique().on(t.subjectId, t.branch)]);
 
 export const papers = pgTable("papers", {
   id: serial("id").primaryKey(),
@@ -34,4 +34,19 @@ export const papers = pgTable("papers", {
   fileUrl: text("file_url"),
   status: text("status").notNull().default("pending"),
   createdAt: timestamp("created_at").defaultNow(),
+}, (t) => [unique().on(t.subjectId, t.year, t.examType)]);
+
+export const paperOfferings = pgTable("paper_offerings", {
+  id: serial("id").primaryKey(),
+  paperId: integer("paper_id").notNull().references(() => papers.id, { onDelete: "cascade" }), //PAPERS
+  branch: text("branch").notNull(),
+  semester: integer("semester").notNull(),
+}, (t) => [unique().on(t.paperId, t.branch)]);
+
+export const questions = pgTable("questions", {
+  id: serial("id").primaryKey(),
+  paperId: integer("paper_id").notNull().references(() => papers.id, { onDelete: "cascade" }), //PAPERS
+  number: text("number").notNull(),   // text type question numbers brah (1a, 2b, etc)
+  text: text("text").notNull(),
+  marks: integer("marks"),
 });

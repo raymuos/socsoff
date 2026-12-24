@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { papers } from "@/lib/data";
+import { papers } from "@/lib/data-old";
 
 
 export default function Home() {
