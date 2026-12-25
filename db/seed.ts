@@ -2,7 +2,7 @@ import { config } from "dotenv";
 config({ path: ".env.local" });
 import { db } from "./index";
 import { courses, courseAliases } from "./schema";
-import { normalize } from "../lib/resolve";
+import { normalizeSubjectName } from "../lib/resolve";
 
 const seed = [
   {
@@ -20,7 +20,6 @@ const seed = [
     name: "Database Systems",
     aliases: [
       "Database Management System",
-      "Database System",
       "DBMS",
       "Database Structures",
       "Database Engineering",
@@ -68,7 +67,7 @@ async function main() {
     for (const a of [c.name, ...c.aliases]) {
       await db
         .insert(courseAliases)
-        .values({ alias: normalize(a), courseId: row.id });
+        .values({ alias: normalizeSubjectName(a), courseId: row.id });
     }
   }
   console.log("seeded");
